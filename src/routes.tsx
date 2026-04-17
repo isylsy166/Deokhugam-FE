@@ -9,69 +9,74 @@ import ReviewDetail from '@/app/reviews/[id]/page';
 import SignUp from '@/app/auth/signup/page';
 import Login from '@/app/auth/login/page';
 import ClientLayout from "@/app/client-layout";
-import NotFoundPage from "@/app/not-found"
+import NotFoundPage from "@/app/not-found";
+import MyPage from "@/app/mypage/page";
 
 const routes: RouteObject[] = [
   {
-    path: '/',
-    element: <ClientLayout/>,
+    path: "/",
+    element: <ClientLayout />,
     children: [
       {
         index: true,
-        element: <Home/>,
+        element: <Home />
       },
       {
-        path: 'login',
-        element: <Login/>,
+        path: "login",
+        element: <Login />
       },
       {
-        path: 'signup',
-        element: <SignUp/>,
+        path: "signup",
+        element: <SignUp />
       },
       {
-        path: 'books',
+        path: "books",
         children: [
           {
             index: true,
-            element: <BooksList/>,
+            element: <BooksList />
           },
           {
-            path: ':id',
+            path: ":id",
             children: [
               {
                 index: true,
-                element: <BookDetail/>,
+                element: <BookDetail />
               },
               {
-                path: 'edit',
-                element: <BookEditPage/>
+                path: "edit",
+                element: <BookEditPage />
               }
             ]
           },
           {
-            path: 'add',
-            element: <BookRegister/>,
-          },
-        ],
+            path: "add",
+            element: <BookRegister />
+          }
+        ]
       },
       {
-        path: 'reviews',
+        path: "reviews",
         children: [
           {
             index: true,
-            element: <ReviewsList/>,
+            element: <ReviewsList />
           },
           {
-            path: ':id',
-            element: <ReviewDetail/>,
-          },
-        ],
+            path: ":id",
+            element: <ReviewDetail />
+          }
+        ]
       },
-    ],
+      {
+        path: "mypage",
+        element: <MyPage />
+      }
+    ]
   },
   {
-    path: '*',
-    element: <NotFoundPage/>
+    path: "*",
+    element: <NotFoundPage />
   }
 ];
 

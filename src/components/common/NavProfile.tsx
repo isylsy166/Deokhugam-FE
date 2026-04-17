@@ -4,6 +4,7 @@ import { Dispatch, SetStateAction, useEffect } from "react";
 import { useProfileActions } from "@/hooks/profile/useProfileActions";
 import { useTooltipStore } from "@/store/tooltipStore";
 import Modal from "../ui/Modal";
+import { useNavigate } from "react-router-dom";
 
 export default function NavProfile({
   userId,
@@ -42,6 +43,8 @@ export default function NavProfile({
     close();
   };
 
+  const navigate = useNavigate();
+
   useEffect(() => {
     setNicknameValue(userNickname);
   }, [userNickname, setNicknameValue]);
@@ -49,6 +52,18 @@ export default function NavProfile({
   return (
     <>
       <ul className="absolute top-10 right-0 rounded-[12px] border border-solid border-gray-200 bg-white min-w-max text-center overflow-hidden text-gray-600 font-medium z-50">
+        <li
+          className={clsx(
+            "px-8 py-4 cursor-pointer duration-[0.2s]",
+            "hover:bg-gray-50"
+          )}
+          onClick={() => {
+            profileMenuController(false); // 드롭다운 메뉴 닫기
+            navigate("/mypage");
+          }}
+        >
+          마이페이지
+        </li>
         <li
           className={clsx(
             "px-8 py-4 cursor-pointer duration-[0.2s]",
